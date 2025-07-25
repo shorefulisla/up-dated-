@@ -4,6 +4,8 @@ import { createStackNavigator } from '@react-navigation/stack';
 import HomeScreen from '../Screens/HomeScreen/HomeScreen';
 import BusinessListByCategory from '../Screens/BusinessListByCategory/BusinessListByCategory';
 import BusinessDetailsScreen from '../Screens/BusinessDetailsScreen/BusinessDetailsScreen';
+import CategoriesScreen from '../Screens/CategoriesScreen/CategoriesScreen';
+import FavoritesScreen from '../Screens/FavoritesScreen/FavoritesScreen';
 
 const Stack = createStackNavigator();
 export default function HomeNavigation() {
@@ -12,6 +14,8 @@ export default function HomeNavigation() {
       <Stack.Screen name="home-main" component={HomeScreen} />
       <Stack.Screen name="business-list" component={BusinessListByCategory} />
       <Stack.Screen name="business-details" component={BusinessDetailsScreen} />
+      <Stack.Screen name="all-categories" component={CategoriesScreen} />
+      <Stack.Screen name="favorites" component={FavoritesScreen} />
     </Stack.Navigator>
   )
 }

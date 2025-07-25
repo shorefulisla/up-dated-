@@ -1,13 +1,13 @@
 import {
   View,
   Text,
-  Image,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
   Modal,
 } from "react-native";
 import React, { useEffect, useState } from "react";
+import { Image } from "expo-image";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import Colors from "../../Utils/Colors";
@@ -41,8 +41,11 @@ export default function BusinessDetailsScreen() {
             <Ionicons name="arrow-back-outline" size={24} color="white" />
           </TouchableOpacity>
           <Image
-            source={{ uri: business?.images[0]?.url }}
+            source={business?.images[0]?.url}
             style={{ width: "100%", height: 300 }}
+            placeholder={{ blurHash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' }}
+            contentFit="cover"
+            transition={300}
           />
           <View style={styles.infoContainer}>
             <Text style={{ fontFamily: "outfit-bold", fontSize: 25 }}>

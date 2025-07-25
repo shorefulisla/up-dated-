@@ -4,83 +4,103 @@ const MASTER_URL =
   "https://ap-south-1.cdn.hygraph.com/content/cmcjb11rz00uj07w44ygn1dkz/master";
 
 const getSlider = async () => {
-  const query = gql`
-    query GetSlider {
-      sliders {
-        name
-        image {
-          url
+  try {
+    const query = gql`
+      query GetSlider {
+        sliders {
+          name
+          image {
+            url
+          }
+          id
         }
-        id
       }
-    }
-  `;
-  const result = await request(MASTER_URL, query);
-  return result;
+    `;
+    const result = await request(MASTER_URL, query);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error fetching sliders:', error);
+    return { success: false, error: error.message };
+  }
 };
 const getCategory = async () => { 
-  const query = gql`
-    query GetCategory {
-      categories {
-        id
-        name
-        icon {
-          url
+  try {
+    const query = gql`
+      query GetCategory {
+        categories {
+          id
+          name
+          icon {
+            url
+          }
         }
       }
-    }
-  `;
-  const result = await request(MASTER_URL, query);
-  return result;
+    `;
+    const result = await request(MASTER_URL, query);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error fetching categories:', error);
+    return { success: false, error: error.message };
+  }
 };
 
 const getBusinessList = async () => {
-  const query = gql`
-    query getBusinessList {
-      businessLists {
-        id
-        email
-        name
-        about
-        address
-        contactPerson
-        category {
+  try {
+    const query = gql`
+      query getBusinessList {
+        businessLists {
+          id
+          email
           name
-        }
-        images {
-          url
+          about
+          address
+          contactPerson
+          category {
+            name
+          }
+          images {
+            url
+          }
         }
       }
-    }
-  `;
-  const result = await request(MASTER_URL, query);
-  return result;
+    `;
+    const result = await request(MASTER_URL, query);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error fetching business list:', error);
+    return { success: false, error: error.message };
+  }
 };
 
 const getBusinessListByCategory = async (category) => {
-  const query =
-    gql`
-    query getBusinessList {
-      businessLists(where: {category: {name: "` +
-    category +
-    `"}}) {
-        id
-        email
-        name
-        about
-        address
-        contactPerson
-        category {
+  try {
+    const query =
+      gql`
+      query getBusinessList {
+        businessLists(where: {category: {name: "` +
+      category +
+      `"}}) {
+          id
+          email
           name
-        }
-        images {
-          url
+          about
+          address
+          contactPerson
+          category {
+            name
+          }
+          images {
+            url
+          }
         }
       }
-    }
-    `;
-  const result = await request(MASTER_URL, query);
-  return result;
+      `;
+    const result = await request(MASTER_URL, query);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error('Error fetching business by category:', error);
+    return { success: false, error: error.message };
+  }
 };
 
 const createBooking = async (data) => {

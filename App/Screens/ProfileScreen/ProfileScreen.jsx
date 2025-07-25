@@ -1,5 +1,6 @@
-import { View, Text, Image, FlatList, TouchableOpacity, Alert } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Alert } from "react-native";
 import React from "react";
+import { Image } from "expo-image";
 import { useUser, useAuth } from "@clerk/clerk-expo";
 import { useNavigation } from "@react-navigation/native";
 import Colors from "../../Utils/Colors";
@@ -77,8 +78,11 @@ export default function ProfileScreen() {
           }}
         >
           <Image
-            source={{ uri: user?.imageUrl }}
+            source={user?.imageUrl}
             style={{ width: 90, height: 90, borderRadius: 99 }}
+            placeholder={{ blurHash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' }}
+            contentFit="cover"
+            transition={300}
           />
           <Text
             style={{

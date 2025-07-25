@@ -1,38 +1,65 @@
-import { View, Text, StyleSheet, FlatList, Image } from 'react-native'
+import { View, Text, StyleSheet, FlatList } from 'react-native'
 import React, { useEffect, useState } from 'react'
+import { Image } from 'expo-image'
 import GlobalApi from '../../Utils/GlobalApi'
 import Header from './Header';
 import Heading from '../../Components/Heading';
+import Colors from '../../Utils/Colors';
 
 export default function Slider() {
-    const [slider, setSlider] = useState();
+    const [slider, setSlider] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    
     useEffect(() => {
         getSliders();
     }, [])
     
-    const getSliders = () => {   // this function is used to get the sliders from the API
-        // console.log("getSliders called")
-        GlobalApi.getSlider().then(res => {
-            // console.log("res", res?.sliders)
-            setSlider(res?.sliders);
-        })
+    const getSliders = async () => {   // this function is used to get the sliders from the API
+        try {
+            setLoading(true);
+            setError(null);
+            const response = await GlobalApi.getSlider();
+            if (response.success) {
+                setSlider(response.data?.sliders || []);
+            } else {
+                setError(response.error);
+            }
+        } catch (err) {
+            setError('Failed to load offers');
+        } finally {
+            setLoading(false);
+        }
     }
   return (
     <View>
       <Heading text={'Offers For You'}/>
-      <FlatList
-        data={slider}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false} //
-        renderItem={({item, index}) => (
-            <View style={{marginRight:20, borderRadius:10}}>
-                <Image 
-                source={{uri:item?.image?.url}}
-                style={styles.sliderImage}
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <Text style={styles.loadingText}>Loading offers...</Text>
+        </View>
+      ) : error ? (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>Error: {error}</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={slider}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false} //
+          renderItem={({item, index}) => (
+              <View style={{marginRight:20, borderRadius:10}}>
+                  <Image 
+                  source={item?.image?.url}
+                  style={styles.sliderImage}
+                  placeholder={{ blurHash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' }}
+                  contentFit="cover"
+                  transition={300}
                 />
             </View>
         )}
       />
+      )}
     </View>
   )
 }
@@ -48,5 +75,27 @@ const styles = StyleSheet.create({
         height:150,
         borderRadius:20,
         objectFit:'contain'
-    }
+    },
+    loadingContainer: {
+        height: 150,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    loadingText: {
+        fontSize: 16,
+        fontFamily: 'outfit',
+        color: Colors.GRAY,
+    },
+    errorContainer: {
+        height: 150,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
+    errorText: {
+        fontSize: 14,
+        fontFamily: 'outfit',
+        color: Colors.RED,
+        textAlign: 'center',
+    },
 })

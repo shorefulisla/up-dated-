@@ -1,5 +1,6 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import React from "react";
+import { Image } from "expo-image";
 import Colors from "../../Utils/Colors";
 import * as WebBrowser from "expo-web-browser";
 import { useWarmUpBrowser } from "../../hooks/useWarmUpBrowser";
@@ -32,6 +33,8 @@ export default function Login() {
       <Image
         source={require("./../../../assets/images/login.png")}
         style={styles.loginImage}
+        contentFit="cover"
+        transition={300}
       />
       <View style={styles.subContainer}>
         <Text

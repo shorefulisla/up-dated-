@@ -1,5 +1,6 @@
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import React from "react";
+import { Image } from "expo-image";
 import Colors from "../../Utils/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -11,7 +12,13 @@ export default function BusinessListItem({ business }) {
       style={styles.container}
       onPress={() =>navigator.push('business-details',{business: business})}
     >
-      <Image source={{ uri: business?.images[0]?.url }} style={styles.image} />
+      <Image 
+        source={business?.images[0]?.url} 
+        style={styles.image} 
+        placeholder={{ blurHash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' }}
+        contentFit="cover"
+        transition={300}
+      />
       <View style={styles.subContainer}>
         <Text
           style={{ fontFamily: "outfit", color: Colors.GRAY, fontSize: 15 }}

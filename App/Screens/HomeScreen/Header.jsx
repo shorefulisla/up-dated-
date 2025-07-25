@@ -1,27 +1,66 @@
-import { View, Text, Image, StyleSheet, TextInput } from "react-native";
-import React from "react";
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert } from "react-native";
+import React, { useState } from "react";
+import { Image } from "expo-image";
 import { useUser } from "@clerk/clerk-expo";
 import Colors from "../../Utils/Colors";
 import { FontAwesome } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Header() {
   const { user, isLoading } = useUser();
+  const navigation = useNavigation();
+  const [searchText, setSearchText] = useState('');
+
+  const handleBookmarkPress = () => {
+    // Navigate to favorites screen
+    navigation.navigate('favorites');
+  };
+
+  const handleSearch = () => {
+    if (searchText.trim().length < 2) {
+      Alert.alert('Search', 'Please enter at least 2 characters to search');
+      return;
+    }
+    
+    navigation.navigate('business-list', { 
+      categoryName: `Results for "${searchText}"`,
+      searchQuery: searchText.trim()
+    });
+    setSearchText(''); // Clear search after navigation
+  };
+
   return (
     <View style={styles.container}>
       {/* Profile Section */}
       <View style={styles.profileMainContainer}>
         <View style={styles.profileContainer}>
-          <Image source={{ uri: user?.imageUrl }} style={styles.userImage} />
+          <Image 
+            source={user?.imageUrl} 
+            style={styles.userImage} 
+            placeholder={{ blurHash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' }}
+            contentFit="cover"
+            transition={300}
+          />
           <View>
             <Text style={{ color: Colors.WHITE,fontFamily: 'outfit' }}>Welcome,</Text>
             <Text style={{ color: Colors.WHITE, fontSize:20,fontFamily: 'outfit-medium'}}>{user?.fullName}</Text>
           </View>
         </View>
-        <FontAwesome name="bookmark" size={27} color={Colors.WHITE} />
+        <TouchableOpacity onPress={handleBookmarkPress}>
+          <FontAwesome name="bookmark" size={27} color={Colors.WHITE} />
+        </TouchableOpacity>
       </View>
       <View style={styles.searchBarContainer}>
-        <TextInput placeholder="Search" style={styles.textInput}/>
-        <FontAwesome name="search" style={styles.searchBtn} size={27} color={Colors.PRIMARY} />
+        <TextInput 
+          placeholder="Search" 
+          style={styles.textInput}
+          value={searchText}
+          onChangeText={setSearchText}
+          onSubmitEditing={handleSearch}
+        />
+        <TouchableOpacity onPress={handleSearch}>
+          <FontAwesome name="search" style={styles.searchBtn} size={27} color={Colors.PRIMARY} />
+        </TouchableOpacity>
       </View>
     </View>
   );

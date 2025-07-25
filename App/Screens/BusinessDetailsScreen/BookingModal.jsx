@@ -7,6 +7,7 @@ import {
   TextInput,
   ScrollView,
   KeyboardAvoidingView,
+  Alert,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -57,30 +58,66 @@ export default function BookingModal({businessId, hideModal }) {
     setTimeList(timeList);
   };
 
-  const createNewBooking = () => {
-    if(!selectedTime||!selectedDate){
-        ToastAndroid.show('Please select Date and Time', ToastAndroid.LONG);
-        return;
+  const validateInputs = () => {
+    // Check if date is selected and not in the past
+    if (!selectedDate) {
+      Alert.alert('Missing Date', 'Please select a booking date');
+      return false;
+    }
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (selectedDate < today) {
+      Alert.alert('Invalid Date', 'Please select a future date');
+      return false;
     }
 
-    if(!address.trim()){
-        ToastAndroid.show('Please enter your address', ToastAndroid.LONG);
-        return;
+    // Check if time is selected
+    if (!selectedTime) {
+      Alert.alert('Missing Time', 'Please select a booking time');
+      return false;
     }
+
+    // Validate address
+    if (!address.trim()) {
+      Alert.alert('Missing Address', 'Please enter your address');
+      return false;
+    }
+    
+    if (address.trim().length < 10) {
+      Alert.alert('Invalid Address', 'Please enter a complete address (minimum 10 characters)');
+      return false;
+    }
+
+    // Validate user info
+    if (!user?.fullName || !user?.primaryEmailAddress?.emailAddress) {
+      Alert.alert('User Error', 'Please make sure you are logged in properly');
+      return false;
+    }
+
+    return true;
+  };
+
+  const createNewBooking = () => {
+    if (!validateInputs()) return;
 
     const data = {
         userName: user?.fullName,
         userEmail: user?.primaryEmailAddress?.emailAddress,
         time: selectedTime,
         date: moment(selectedDate).format('DD-MMM-yyyy'),
-        note: note,
+        note: note.trim(),
         address: address.trim(),
         businessId:businessId,
     }
+    
     GlobalApi.createBooking(data).then(resp => {
         // console.log("response: ", resp)
         ToastAndroid.show('Booking Created Successfully!', ToastAndroid.LONG);
         hideModal();
+    }).catch(error => {
+        console.error('Booking error:', error);
+        Alert.alert('Booking Failed', 'Failed to create booking. Please try again.');
     });
   }
 
