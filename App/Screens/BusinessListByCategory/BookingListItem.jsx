@@ -35,6 +35,22 @@ export default function BookingListItem({ business, booking}) {
           <Ionicons name="calendar" size={18} color={Colors.PRIMARY} />
           {booking?.date} at {booking.time}
         </Text>
+        {booking?.address && (
+          <Text
+            style={{ fontFamily: "outfit", color: Colors.GRAY, fontSize: 14 }}
+          >
+            <Ionicons name="location" size={16} color={Colors.PRIMARY} />
+            {booking.address}
+          </Text>
+        )}
+        {booking?.note && (
+          <Text
+            style={{ fontFamily: "outfit", color: Colors.GRAY, fontSize: 14 }}
+          >
+            <Ionicons name="document-text" size={16} color={Colors.PRIMARY} />
+            {booking.note}
+          </Text>
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -53,6 +69,7 @@ const styles = StyleSheet.create({
   subContainer: {
     display: "flex",
     gap: 7,
+    flex: 1,
   },
   image: {
     width: 100,

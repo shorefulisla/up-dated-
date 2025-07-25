@@ -24,7 +24,7 @@ export default function Categories() {
       <FlatList
         data={categories}
         numColumns={4}
-        renderItem={({ item, index }) => index <= 3 && (
+        renderItem={({ item, index }) => index <= 7 && (
           <TouchableOpacity 
           style={styles.container}
           onPress={() =>navigator.push('business-list',{category: item?.name})}

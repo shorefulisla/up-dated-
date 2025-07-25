@@ -24,6 +24,7 @@ export default function BookingModal({businessId, hideModal }) {
   const [selectedDate, setSelectedDate] = useState();
   const [selectedTime, setSelectedTime] = useState();
   const [note, setNote] = useState('');
+  const [address, setAddress] = useState('');
   const [timeList, setTimeList] = useState([]);
   const {user} = useUser();
 
@@ -62,12 +63,18 @@ export default function BookingModal({businessId, hideModal }) {
         return;
     }
 
+    if(!address.trim()){
+        ToastAndroid.show('Please enter your address', ToastAndroid.LONG);
+        return;
+    }
+
     const data = {
         userName: user?.fullName,
         userEmail: user?.primaryEmailAddress?.emailAddress,
         time: selectedTime,
         date: moment(selectedDate).format('DD-MMM-yyyy'),
         note: note,
+        address: address.trim(),
         businessId:businessId,
     }
     GlobalApi.createBooking(data).then(resp => {
@@ -148,6 +155,24 @@ export default function BookingModal({businessId, hideModal }) {
           />
         </View>
         <View style={{ marginTop: 20 }}>
+          <Heading text={"Service Address"} />
+          <View
+            style={{
+              borderWidth: 0.4,
+              borderColor: Colors?.GRAY,
+              marginBottom: 5,
+            }}
+          ></View>
+          <TextInput
+            placeholder="Enter your full address where service is needed"
+            numberOfLines={3}
+            style={styles.addressTextArea}
+            value={address}
+            onChangeText={(text) => setAddress(text)}
+            multiline={true}
+          />
+        </View>
+        <View style={{ marginTop: 20 }}>
           <Heading text={"Any Suggestion Note"} />
           <View
             style={{
@@ -160,7 +185,9 @@ export default function BookingModal({businessId, hideModal }) {
             placeholder="Note"
             numberOfLines={4}
             style={styles.noteTextArea}
-            onChange={(text) => setNote(text)}
+            value={note}
+            onChangeText={(text) => setNote(text)}
+            multiline={true}
           />
         </View>
         <TouchableOpacity style={{ marginTop: 15 }} onPress={() => createNewBooking()}>
@@ -206,6 +233,17 @@ const styles = StyleSheet.create({
     textAlignVertical: "top",
     fontSize: 16,
     fontFamily: "outfit",
+  },
+  addressTextArea: {
+    marginTop: 10,
+    borderColor: Colors.PRIMARY,
+    borderWidth: 1,
+    borderRadius: 15,
+    padding: 10,
+    textAlignVertical: "top",
+    fontSize: 16,
+    fontFamily: "outfit",
+    minHeight: 80,
   },
   confirmBtn: {
     textAlign: "center",

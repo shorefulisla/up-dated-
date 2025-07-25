@@ -92,7 +92,8 @@ const createBooking = async (data) => {
           businessList: { connect: { id: "`+data.businessId+`" } }
           date: "`+data.date+`"
           time: "`+data.time+`"
-          
+          note: "`+data.note+`"
+          address: "`+data.address+`"
           userEmail: "`+data.userEmail+`"
           userName: "`+data.userName+`"
         }
@@ -118,6 +119,8 @@ const getUserBookings = async (userEmail) => {
         userName
         bookingStatus
         date
+        note
+        address
         id
         businessList {
           id
