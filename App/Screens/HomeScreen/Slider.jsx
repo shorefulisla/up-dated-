@@ -5,6 +5,7 @@ import GlobalApi from '../../Utils/GlobalApi'
 import Header from './Header';
 import Heading from '../../Components/Heading';
 import Colors from '../../Utils/Colors';
+import { SliderSkeleton } from '../../Components/LoadingSkeleton';
 
 export default function Slider() {
     const [slider, setSlider] = useState([]);
@@ -35,9 +36,13 @@ export default function Slider() {
     <View>
       <Heading text={'Offers For You'}/>
       {loading ? (
-        <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading offers...</Text>
-        </View>
+        <FlatList
+          data={[1, 2, 3]}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          renderItem={() => <SliderSkeleton />}
+          keyExtractor={(item, index) => `slider-skeleton-${index}`}
+        />
       ) : error ? (
         <View style={styles.errorContainer}>
           <Text style={styles.errorText}>Error: {error}</Text>
@@ -46,9 +51,9 @@ export default function Slider() {
         <FlatList
           data={slider}
           horizontal={true}
-          showsHorizontalScrollIndicator={false} //
+          showsHorizontalScrollIndicator={false}
           renderItem={({item, index}) => (
-              <View style={{marginRight:20, borderRadius:10}}>
+              <View style={styles.sliderContainer}>
                   <Image 
                   source={item?.image?.url}
                   style={styles.sliderImage}
@@ -58,7 +63,8 @@ export default function Slider() {
                 />
             </View>
         )}
-      />
+          keyExtractor={(item) => item.id?.toString() || Math.random().toString()}
+        />
       )}
     </View>
   )
@@ -69,6 +75,15 @@ const styles = StyleSheet.create({
         fontSize:20,
         fontFamily:'outfit-medium',
         marginBottom:10
+    },
+    sliderContainer: {
+        marginRight: 20,
+        borderRadius: 20,
+        elevation: 3,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
     },
     sliderImage: {
         width:270,

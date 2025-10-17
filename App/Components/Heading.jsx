@@ -2,13 +2,13 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
 import React from 'react'
 import Colors from '../Utils/Colors'
 
-export default function Heading({text, isViewAll=false, onPress}) {
+export default function Heading({text, isViewAll=false, onPress, viewAllText="View All"}) {
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>{text}</Text>
       {isViewAll && (
-        <TouchableOpacity onPress={onPress}>
-          <Text style={styles.viewAllText}>View All</Text>
+        <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
+          <Text style={styles.viewAllText}>{viewAllText}</Text>
         </TouchableOpacity>
       )}
     </View>

@@ -52,14 +52,16 @@ export default function Header() {
       </View>
       <View style={styles.searchBarContainer}>
         <TextInput 
-          placeholder="Search" 
+          placeholder="Search services..." 
           style={styles.textInput}
           value={searchText}
           onChangeText={setSearchText}
           onSubmitEditing={handleSearch}
+          returnKeyType="search"
+          placeholderTextColor={Colors.GRAY}
         />
-        <TouchableOpacity onPress={handleSearch}>
-          <FontAwesome name="search" style={styles.searchBtn} size={27} color={Colors.PRIMARY} />
+        <TouchableOpacity onPress={handleSearch} style={styles.searchBtnContainer}>
+          <FontAwesome name="search" style={styles.searchBtn} size={24} color={Colors.PRIMARY} />
         </TouchableOpacity>
       </View>
     </View>
@@ -92,24 +94,38 @@ const styles = StyleSheet.create({
     borderRadius: 99,
   },
   textInput: {
-    padding:7,
-    paddingHorizontal:16,
-    backgroundColor:Colors.WHITE,
-    borderRadius:8,
-    width:'85%',
-    fontSize:16,
-    fontFamily:'outfit'
+    padding: 12,
+    paddingHorizontal: 16,
+    backgroundColor: Colors.WHITE,
+    borderRadius: 12,
+    width: '85%',
+    fontSize: 16,
+    fontFamily: 'outfit',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   searchBarContainer: {
-    marginTop:15,
+    marginTop: 15,
     display: 'flex',
     flexDirection: 'row',
-    gap:10,
-    marginBottom:10,
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 10,
+  },
+  searchBtnContainer: {
+    backgroundColor: Colors.WHITE,
+    padding: 12,
+    borderRadius: 12,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   searchBtn: {
-    backgroundColor:Colors.WHITE,
-    padding:10,
-    borderRadius:8
+    // Remove background and padding since it's now in container
   }
 });
